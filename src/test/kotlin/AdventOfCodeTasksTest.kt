@@ -5,7 +5,7 @@ class AdventOfCodeTasksTest {
 
     @Test
     fun day01() {
-        runTaskTest(Day1(), -1, -1)
+        runTaskTest(Ids(), 112105312, 142554384)
     }
 
     private fun runTaskTest(task: AdventOfCodeTask, part1Result: Any, part2Result: Any) {
