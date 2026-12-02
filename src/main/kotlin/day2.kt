@@ -1,14 +1,28 @@
-import utils.readInputLines
+import utils.readInputBlock
 
 /** [https://adventofcode.com/2026/day/2] */
-class Day2 : AdventOfCodeTask {
+class Colors : AdventOfCodeTask {
     override fun run(part2: Boolean): Any {
-        val input = readInputLines("2.txt")
+        val colors = "roygbv"
+        val program =
+            readInputBlock("2.txt").trim().toList().run {
+                if (part2) {
+                    sortedBy { "rvbgyo".indexOf(it) }
+                } else {
+                    this
+                }
+            }
 
-        return -1
+        return program
+            .fold(0 to 0) { (current, totalDistance), instruction ->
+                val next = colors.indexOf(instruction)
+                val distance = if (next > current) next - current else (colors.length - current) + next
+                next to totalDistance + distance
+            }
+            .second
     }
 }
 
 fun main() {
-    print(Day2().run(part2 = false))
+    print(Colors().run(part2 = true))
 }
