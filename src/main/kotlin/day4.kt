@@ -1,14 +1,30 @@
-import utils.readInputLines
+import utils.readInputBlock
 
 /** [https://adventofcode.com/2026/day/4] */
-class Day4 : AdventOfCodeTask {
+class Barcodes : AdventOfCodeTask {
     override fun run(part2: Boolean): Any {
-        val input = readInputLines("4.txt")
+        val codes =
+            readInputBlock("4.txt").let {
+                if (part2) listOf(it.replace("\n", "")) else it.lines().filter(String::isNotBlank)
+            }
 
-        return -1
+        return codes.sumOf { code ->
+            (1..code.length).first { size ->
+                val pattern = code.take(size).toMutableList()
+                code.chunked(size).all { segment ->
+                    segment.toList().zip(pattern).withIndex().all { (index, values) ->
+                        val (required, current) = values
+                        if (required != '?' && current == '?') {
+                            pattern[index] = required
+                        }
+                        required == '?' || current == '?' || current == required
+                    }
+                }
+            }
+        }
     }
 }
 
 fun main() {
-    print(Day4().run(part2 = false))
+    print(Barcodes().run(part2 = true))
 }
