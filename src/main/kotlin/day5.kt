@@ -1,5 +1,4 @@
 import java.util.LinkedList
-import kotlin.math.floor
 import utils.readInputBlock
 
 /** [https://adventofcode.com/2026/day/5] */
@@ -11,18 +10,16 @@ class Buttons : AdventOfCodeTask {
 
                 when (button.first()) {
                     '*' -> { a ->
-                        a * button.last().digitToInt()
+                        a * button.drop(1).toInt()
                     }
                     '/' -> { a ->
-                        floor(a.toDouble() / button.last().digitToInt()).toInt()
+                        a / button.drop(1).toInt()
                     }
                     'o' -> { a ->
                         a.toString(8).toInt()
                     }
                     'b' -> { a ->
-                        a.toString().let { str ->
-                            if (str.length == 1) 0 else str.dropLast(1).toInt()
-                        }
+                        a / 10
                     }
                     else -> { a ->
                         if ("->" in button) {
